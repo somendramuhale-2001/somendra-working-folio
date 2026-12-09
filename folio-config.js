@@ -1,3 +1,3 @@
-// Leave this as it is. On Vercel the image address is filled in automatically
-// (https://<github-username>.github.io/soumendra-folio/). On GitHub Pages the images are local.
-window.FOLIO_IMG = "https://YOUR-GITHUB-USERNAME.github.io/soumendra-folio/";
+// Where the drawing images are served from (GitHub Pages of this repository).
+// If the GitHub repository is ever renamed, change the last part of this address to the new name.
+window.FOLIO_IMG = "https://somendramuhale-2001.github.io/somendra-working-folio/";
