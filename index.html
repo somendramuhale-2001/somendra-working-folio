@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Soumendra Muhale — Drawing Folio</title>
+<title>Somendra Muhale — Drawing Folio</title>
 <link rel="artifact-thumbnail" href="thumb.png">
-<meta name="description" content="Soumendra Muhale, Interior Designer — Folio II: detailed working drawings across six projects.">
+<meta name="description" content="Somendra Muhale, Interior Designer — Folio II: detailed working drawings across six projects.">
 <meta name="theme-color" content="#121315">
 <script src="folio-config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-of
 </style>
 <div id="app">
 <header class="bar" id="top">
-  <div class="brand"><b>Soumendra Muhale</b><span>Folio II · Detailed drawings</span></div>
+  <div class="brand"><b>Somendra Muhale</b><span>Folio II · Detailed drawings</span></div>
   <div class="crumb" id="crumb"></div>
   <div class="grp">
     <button class="tb" id="bIdx" title="Contents and all sheets (C)"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span class="lbl">Contents</span></button>
@@ -277,7 +277,7 @@ body.portrait-ok #rot{display:none}
 #rot .rb.pri{background:#fff;color:var(--ink);border-color:#fff;font-weight:600}
 </style>
 <div id="rot" role="dialog" aria-label="Rotate your phone">
-  <div class="name">Soumendra Muhale · Folio II</div>
+  <div class="name">Somendra Muhale · Folio II</div>
   <svg viewBox="0 0 96 96" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="ph"><rect x="30" y="12" width="36" height="72" rx="6"/><path d="M44 76h8"/></g><path d="M78 30a30 30 0 0 0-14-16" stroke="#d2402e"/><path d="M63 9l1 6-6 1" stroke="#d2402e"/></svg>
   <h2>Turn your phone sideways</h2>
   <p>These drawings are laid out in landscape. Rotate your phone for a larger, sharper view.</p>
@@ -323,7 +323,7 @@ function coverHTML(){return `
  <g transform="translate(760 470)" class="t"><circle r="16"/><path d="M0-14L5 6 0 2-5 6z" fill="rgba(255,255,255,.5)"/></g>
 </svg>
 <div class="cv-top"><b></b><span>Portfolio · Folio II</span></div>
-<h1 class="cv-name">Soumendra<br>Muhale</h1>
+<h1 class="cv-name">Somendra<br>Muhale</h1>
 <p class="cv-role">Interior Designer — Detailed drawing folio</p>
 <button class="cv-open" data-go="1">Open the folio ${ARR}</button>
 <div class="cv-tb"><div><small>Drawing set</small><span>Working drawings</span></div><div><small>Projects</small><span>${String(P.length).padStart(2,'0')}</span></div><div><small>Sheets</small><span>${TOTAL}</span></div><div><small>Volume</small><span>II</span></div></div>`}
@@ -339,7 +339,7 @@ function divHTML(pi){const p=P[pi];const firsts=p.secs.slice(0,3).map(s=>s.s[0])
 <div class="meta"><span>Sheets<b>${p.count}</b></span><span>Sections<b>${p.secs.length}</b></span><span>Pages<b>${pn(p.start+1)}–${pn(p.end)}</b></span></div></div>
 <div class="dv-r">${p.secs.map(s=>`<button class="sec" data-go="${s.start}"><span>${esc(s.name)}</span><small>${s.s.length} ${s.s.length>1?'sheets':'sheet'}</small><i>p. ${pn(s.start)}</i></button>`).join('')}</div>
 <div class="fan">${firsts.map(i=>`<div style="${thumb(i)}"></div>`).join('')}</div>`}
-function backHTML(){return `<div class="bk"><h2>Soumendra Muhale</h2><p>Interior Designer</p><div class="rule"></div><small>Folio II · Detailed drawings · ${P.length} projects · ${TOTAL} sheets</small><button class="btn" data-go="1">Back to contents</button></div>`}
+function backHTML(){return `<div class="bk"><h2>Somendra Muhale</h2><p>Interior Designer</p><div class="rule"></div><small>Folio II · Detailed drawings · ${P.length} projects · ${TOTAL} sheets</small><button class="btn" data-go="1">Back to contents</button></div>`}
 
 /* ---- leaves ---- */
 const cache=new Map();
@@ -435,9 +435,9 @@ function apply(anim){const el=curLeaf();if(!el)return;
   $('#zl').textContent=z.s>1.001?Math.round(z.s*100)+'%':'Fit';$('#bZo').disabled=z.s<=1.001;$('#bZi').disabled=z.s>=MAX-.001}
 function zoomAt(px,py,s,anim){s=Math.max(1,Math.min(MAX,s));const u=(px-bx-z.x)/z.s,v=(py-by-z.y)/z.s;z.s=s;z.x=px-bx-s*u;z.y=py-by-s*v;clampZ();apply(anim)}
 function resetZ(anim){z={s:1,x:0,y:0};apply(anim)}
-function hiCheck(){const b=B[cur];if(!b||b.t!=='sheet')return;const el=curLeaf();if(!el||el.querySelector('.hi'))return;
+function hiCheck(){const b=B[cur];if(!b||b.t!=='sheet')return;const el=curLeaf();if(!el||el.querySelector('.hi')||el.dataset.hi)return;
   const dpr=Math.min(devicePixelRatio||1,2);if(bw*z.s*dpr<=S[b.i][0]*1.1)return;
-  const im=new Image();im.className='hi';im.alt='';im.draggable=false;im.decoding='async';im.src=src(b.i,'x');
+  el.dataset.hi=1;const im=new Image();im.className='hi';im.alt='';im.draggable=false;im.decoding='async';im.src=src(b.i,'x');
   const pg=el.querySelector('.pg');const sp=document.createElement('div');sp.className='spin';pg.appendChild(sp);
   (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{sp.remove();if(!el.isConnected)return;pg.insertBefore(im,sp.nextSibling||null);requestAnimationFrame(()=>im.classList.add('on'))})}
 const ctr=()=>[sw/2,sh/2];
